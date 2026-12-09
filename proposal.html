@@ -23,6 +23,90 @@
       text-align: center;
     }
 
+    /* PASSWORD LOCK OVERLAY */
+    #lockScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(135deg, #4f46e5, #9333ea, #ec4899);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .lock-card {
+      background: rgba(255, 255, 255, 0.95);
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      border-radius: 26px;
+      padding: 32px 24px;
+      max-width: 380px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.35);
+    }
+
+    .lock-card h2 {
+      font-size: 24px;
+      font-weight: 900;
+      color: #1e1b4b;
+      margin-bottom: 8px;
+    }
+
+    .lock-card p {
+      font-size: 13px;
+      color: #475569;
+      margin-bottom: 18px;
+    }
+
+    .lock-input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 2px solid #cbd5e1;
+      font-size: 15px;
+      outline: none;
+      margin-bottom: 12px;
+      text-align: center;
+      color: #1e1b4b;
+    }
+
+    .lock-input:focus {
+      border-color: #ec4899;
+    }
+
+    .lock-btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(90deg, #4f46e5, #9333ea, #ec4899);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .lock-error {
+      color: #e11d48;
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 10px;
+      min-height: 18px;
+    }
+
+    @keyframes lockShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+
+    .shake {
+      animation: lockShake 0.25s ease;
+    }
+
     .card {
       background: rgba(255, 255, 255, 0.15);
       backdrop-filter: blur(10px);
@@ -48,7 +132,7 @@
       border: 3px solid rgba(255, 255, 255, 0.6);
     }
 
-    p {
+    .card p {
       font-size: 1.05rem;
       line-height: 1.6;
       margin-bottom: 24px;
@@ -61,7 +145,7 @@
       position: relative;
     }
 
-    button {
+    .btn-group button {
       padding: 12px 28px;
       font-size: 1rem;
       font-weight: bold;
@@ -102,6 +186,19 @@
   </style>
 </head>
 <body>
+
+  <!-- PASSWORD LOCK OVERLAY -->
+  <div id="lockScreen">
+    <div class="lock-card" id="lockCard">
+      <div style="font-size: 42px; margin-bottom: 8px;">🔒</div>
+      <h2>Private Page</h2>
+      <p>Enter the password to unlock this page.</p>
+      <input type="password" id="lockPassword" class="lock-input" placeholder="Enter password..." />
+      <button type="button" class="lock-btn" onclick="checkLockPassword()">Unlock</button>
+      <div id="lockError" class="lock-error"></div>
+    </div>
+  </div>
+
   <div class="card">
     <h1>Pratyush's Proposal to Aarohi</h1>
     <img src="4.jpg" alt="Pratyush's Proposal to Aarohi" class="proposal-img" />
@@ -120,6 +217,59 @@
   </div>
 
   <script>
+    // Shared Cookie-based Password Lock Logic
+    (function initLock() {
+      const PASS = "pratyushaB27@887";
+      const COOKIE_NAME = "site_unlocked";
+      const DAYS_TO_KEEP = 30;
+
+      const screen = document.getElementById("lockScreen");
+      const input = document.getElementById("lockPassword");
+      const error = document.getElementById("lockError");
+      const card = document.getElementById("lockCard");
+
+      function setCookie(name, value, days) {
+        const date = new Date();
+        date.setTime(date.getTime() + days * 24 * 60 * 60 * 1000);
+        document.cookie = name + "=" + encodeURIComponent(value) + "; expires=" + date.toUTCString() + "; path=/; SameSite=Lax";
+      }
+
+      function getCookie(name) {
+        const prefix = name + "=";
+        const parts = document.cookie.split(";");
+        for (let i = 0; i < parts.length; i++) {
+          const c = parts[i].trim();
+          if (c.indexOf(prefix) === 0) {
+            return decodeURIComponent(c.substring(prefix.length));
+          }
+        }
+        return null;
+      }
+
+      if (getCookie(COOKIE_NAME) === "true") {
+        screen.style.display = "none";
+        return;
+      }
+
+      window.checkLockPassword = function() {
+        if (input.value === PASS) {
+          setCookie(COOKIE_NAME, "true", DAYS_TO_KEEP);
+          screen.style.display = "none";
+        } else {
+          error.textContent = "Wrong password! Try again.";
+          card.classList.remove("shake");
+          void card.offsetWidth;
+          card.classList.add("shake");
+          input.value = "";
+          input.focus();
+        }
+      };
+
+      input.addEventListener("keydown", function(e) {
+        if (e.key === "Enter") window.checkLockPassword();
+      });
+    })();
+
     function sayYes() {
       document.getElementById("response").innerText = "She said YES! Pratyush x Aarohi Forever!";
     }
