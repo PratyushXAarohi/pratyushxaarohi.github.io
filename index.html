@@ -5,9 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>Pratyush x Aarohi | Official Duo Page</title>
     <style>
-        /* ==========================================================================
-           100% PURE VANILLA CSS (Zero External CDNs - Never Fails on GitHub Pages)
-           ========================================================================== */
         :root {
             --bg-from: #4f46e5;
             --bg-via: #9333ea;
@@ -78,9 +75,7 @@
             75% { transform: scale(1.2); }
         }
 
-        /* ==========================================================================
-           PASSWORD LOCK OVERLAY
-           ========================================================================== */
+        /* PASSWORD LOCK OVERLAY */
         #lockScreen {
             position: fixed;
             inset: 0;
@@ -163,7 +158,6 @@
             animation: lockShake 0.25s ease;
         }
 
-        /* CRITICAL FIX: Decorative icons strictly fixed out of document flow */
         .bg-decor-layer {
             position: fixed !important;
             top: 0 !important;
@@ -194,7 +188,6 @@
             z-index: 90 !important;
         }
 
-        /* Main Page Wrapper - Always at top of screen above background */
         .page-wrapper {
             position: relative;
             z-index: 10;
@@ -222,7 +215,6 @@
             box-shadow: 0 16px 36px rgba(15, 23, 42, 0.22);
         }
 
-        /* Top Bar */
         .top-bar {
             padding: 12px 18px;
             display: flex;
@@ -273,7 +265,6 @@
             transform: scale(0.94);
         }
 
-        /* Hero Banner */
         .hero-banner {
             padding: 22px 16px;
             text-align: center;
@@ -347,7 +338,6 @@
             transform: translateY(-1px);
         }
 
-        /* Proposal CTA Button */
         .proposal-cta-wrap {
             margin-top: 20px;
             display: flex;
@@ -380,7 +370,6 @@
             transform: scale(0.96);
         }
 
-        /* Profile Cards Grid */
         .duo-grid {
             display: grid;
             grid-template-columns: 1fr;
@@ -456,7 +445,6 @@
             -webkit-user-drag: none;
         }
 
-        /* Clean visual fallback inside photo-box only if image file is missing on server */
         .photo-missing-overlay {
             position: absolute;
             inset: 0;
@@ -514,7 +502,6 @@
             gap: 6px;
         }
 
-        /* Center X Connector */
         .center-x-wrap {
             display: flex;
             flex-direction: column;
@@ -551,7 +538,6 @@
             white-space: nowrap;
         }
 
-        /* Together Showcase Section */
         .together-card {
             padding: 22px 18px;
             display: flex;
@@ -632,7 +618,6 @@
             flex-shrink: 0;
         }
 
-        /* Bottom Widgets Grid (Meter + Highlights) */
         .widgets-grid {
             display: grid;
             grid-template-columns: 1fr;
@@ -746,7 +731,6 @@
             line-height: 1.45;
         }
 
-        /* Footer Signature */
         .footer-wrap {
             text-align: center;
             padding: 8px 0 20px 0;
@@ -774,9 +758,6 @@
             font-size: 20px;
         }
 
-        /* ==========================================================================
-           FUTURE BABY PREDICTION SECTION (3.jpg)
-           ========================================================================== */
         .baby-card {
             padding: 26px 20px;
             text-align: center;
@@ -918,7 +899,6 @@
         }
     </style>
 
-    <!-- All Global Handlers Defined in <head> so ReferenceError Can Never Occur -->
     <script>
         window.DUO_THEMES = {
             cosmic: { from: '#4f46e5', via: '#9333ea', to: '#ec4899' },
@@ -1080,7 +1060,6 @@
         </div>
     </div>
 
-    <!-- Strictly Fixed Background Sparkles (Never pushes content down on mobile) -->
     <div class="bg-decor-layer" aria-hidden="true">
         <div class="decor-item" style="top: 6%; left: 7%;">⭐</div>
         <div class="decor-item" style="top: 15%; right: 8%; animation-delay: 1.2s;">🪄</div>
@@ -1088,13 +1067,10 @@
         <div class="decor-item" style="bottom: 18%; right: 10%; animation-delay: 1.8s;">⭐</div>
     </div>
 
-    <!-- Confetti Canvas -->
     <canvas id="confettiCanvas"></canvas>
 
-    <!-- MAIN CONTENT WRAPPER -->
     <main class="page-wrapper">
 
-        <!-- TOP BAR -->
         <nav class="glass-card top-bar">
             <div class="brand-pill">
                 <span class="live-dot"></span>
@@ -1108,7 +1084,6 @@
             </div>
         </nav>
 
-        <!-- 1. HERO HEADER BANNER -->
         <header class="glass-card hero-banner">
             <div class="hero-top-pill">
                 <span>👑 THE BOY (PRATYUSH) &amp; THE GIRL (AAROHI) 💖</span>
@@ -1127,7 +1102,6 @@
                 <button type="button" class="conn-btn" onclick="changeConnector('★')">Pratyush ★ Aarohi</button>
             </div>
 
-            <!-- PROPOSAL PAGE BUTTON -->
             <div class="proposal-cta-wrap">
                 <a href="proposal.html" class="proposal-cta-btn">
                     💌 Pratyush's Proposal to Aarohi
@@ -1135,13 +1109,9 @@
             </div>
         </header>
 
-        <!-- 2. MAIN PROFILE CARDS: PRATYUSH (THE BOY) x AAROHI (THE GIRL) -->
         <section class="duo-grid">
-
-            <!-- CARD 1: THE BOY - PRATYUSH -->
             <article class="glass-card profile-card boy-card">
                 <div class="role-badge role-boy">👦 THE BOY</div>
-
                 <div class="photo-box">
                     <img id="pratyushMainImg" src="1.jpg" alt="Pratyush">
                     <div id="pratyushMissingOverlay" class="photo-missing-overlay">
@@ -1150,22 +1120,18 @@
                         <div style="font-size: 12px; opacity: 0.85; margin-top: 4px;">The Boy • Official Profile</div>
                     </div>
                 </div>
-
                 <h2 class="profile-name">Pratyush</h2>
                 <p class="profile-tagline" style="color: #4f46e5;">👦 That's The Boy • Pratyush!</p>
-
                 <div class="tag-pills">
                     <span class="tag-pill" style="background:#eef2ff; color:#4338ca; border:1px solid #c7d2fe;">✌️ Peace Sign Pose</span>
                     <span class="tag-pill" style="background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe;">💙 Navy Vibe</span>
                     <span class="tag-pill" style="background:#faf5ff; color:#7e22ce; border:1px solid #e9d5ff;">🌟 The Boy</span>
                 </div>
-
                 <div class="official-lock-bar" style="background:#eef2ff; color:#3730a3; border:1px solid #c7d2fe;">
                     <span>🛡️ Official Locked Profile • Pratyush</span>
                 </div>
             </article>
 
-            <!-- CENTER GLOWING CONNECTOR -->
             <div class="center-x-wrap">
                 <button type="button" class="center-x-btn" onclick="triggerCenterSparkle()" title="Tap for sparkles!">
                     <span id="centerSymbol">X</span>
@@ -1173,10 +1139,8 @@
                 <span class="center-x-label">Pratyush x Aarohi</span>
             </div>
 
-            <!-- CARD 2: THE GIRL - AAROHI -->
             <article class="glass-card profile-card girl-card">
                 <div class="role-badge role-girl">👧 THE GIRL</div>
-
                 <div class="photo-box">
                     <img id="aarohiMainImg" src="2.jpg" alt="Aarohi">
                     <div id="aarohiMissingOverlay" class="photo-missing-overlay">
@@ -1185,24 +1149,19 @@
                         <div style="font-size: 12px; opacity: 0.85; margin-top: 4px;">The Girl • Official Profile</div>
                     </div>
                 </div>
-
                 <h2 class="profile-name">Aarohi</h2>
                 <p class="profile-tagline" style="color: #db2777;">👧 That's The Girl • Aarohi!</p>
-
                 <div class="tag-pills">
                     <span class="tag-pill" style="background:#fdf2f8; color:#be185d; border:1px solid #fbcfe8;">👑 Boss Energy</span>
                     <span class="tag-pill" style="background:#fff1f2; color:#be123c; border:1px solid #fecdd3;">🌿 Nature Glow</span>
                     <span class="tag-pill" style="background:#fffbeb; color:#b45309; border:1px solid #fde68a;">✨ The Girl</span>
                 </div>
-
                 <div class="official-lock-bar" style="background:#fdf2f8; color:#9d174d; border:1px solid #fbcfe8;">
                     <span>🛡️ Official Locked Profile • Aarohi</span>
                 </div>
             </article>
-
         </section>
 
-        <!-- 3. PRATYUSH X AAROHI TOGETHER SHOWCASE -->
         <section class="glass-card together-card">
             <div class="together-info">
                 <span style="display:inline-block; padding:4px 12px; border-radius:999px; background:linear-gradient(90deg,#4f46e5,#ec4899); color:#fff; font-size:11px; font-weight:800; text-transform:uppercase;">
@@ -1240,7 +1199,6 @@
             </div>
         </section>
 
-        <!-- 4. FUTURE BABY PREDICTION SECTION (3.jpg) -->
         <section class="glass-card baby-card">
             <div class="baby-lab-pill">
                 <span>🔬 AI Genetics Lab • 100% Guaranteed Accurate</span>
@@ -1285,10 +1243,7 @@
             </div>
         </section>
 
-        <!-- 5. INTERACTIVE DUO METER & HIGHLIGHTS -->
         <section class="widgets-grid">
-
-            <!-- Duo Power Meter -->
             <div class="glass-card widget-card">
                 <div>
                     <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
@@ -1324,7 +1279,6 @@
                 </div>
             </div>
 
-            <!-- Highlights Wall -->
             <div class="glass-card widget-card">
                 <div>
                     <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
@@ -1357,10 +1311,8 @@
                     <span style="color:#f472b6; font-weight:800;">100% Iconic</span>
                 </div>
             </div>
-
         </section>
 
-        <!-- 5. FOOTER SIGNATURE: MADE WITH ❤️ BY PRATYUSH -->
         <footer class="footer-wrap">
             <div class="signature-pill">
                 <span>Made with <span class="beating-heart">❤️</span> by <strong style="background:linear-gradient(90deg,#4f46e5,#ec4899); -webkit-background-clip:text; background-clip:text; color:transparent;">Pratyush</strong></span>
@@ -1372,24 +1324,25 @@
 
     </main>
 
-    <!-- Password Lock, Image Loader & Confetti Loop Script -->
     <script>
-        // Password Lock Logic
+        // Permanent Password Lock Logic (Never Expires)
         (function initLock() {
             const PASS = "pratyushaB27@887";
+            const STORAGE_KEY = "site_unlocked_forever";
+
             const screen = document.getElementById("lockScreen");
             const input = document.getElementById("lockPassword");
             const error = document.getElementById("lockError");
             const card = document.getElementById("lockCard");
 
-            if (sessionStorage.getItem("site_unlocked") === "true") {
+            if (localStorage.getItem(STORAGE_KEY) === "true") {
                 screen.style.display = "none";
                 return;
             }
 
             window.checkLockPassword = function() {
                 if (input.value === PASS) {
-                    sessionStorage.setItem("site_unlocked", "true");
+                    localStorage.setItem(STORAGE_KEY, "true");
                     screen.style.display = "none";
                 } else {
                     error.textContent = "Wrong password! Try again.";
@@ -1406,7 +1359,7 @@
             });
         })();
 
-        // Smart Silent Multi-Extension Image Loader (handles GitHub Pages case sensitivity for 1.jpg, 2.jpg, 3.jpg)
+        // Smart Silent Multi-Extension Image Loader
         (function initSilentImageFallbacks() {
             function bindSmartFallback(imgIds, overlayId, candidates) {
                 let idx = 0;
