@@ -78,6 +78,91 @@
             75% { transform: scale(1.2); }
         }
 
+        /* ==========================================================================
+           PASSWORD LOCK OVERLAY
+           ========================================================================== */
+        #lockScreen {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #4f46e5, #9333ea, #ec4899);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+        }
+
+        .lock-card {
+            background: rgba(255, 255, 255, 0.95);
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            border-radius: 26px;
+            padding: 32px 24px;
+            max-width: 380px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.35);
+        }
+
+        .lock-card h2 {
+            font-size: 24px;
+            font-weight: 900;
+            color: #1e1b4b;
+            margin-bottom: 8px;
+        }
+
+        .lock-card p {
+            font-size: 13px;
+            color: #475569;
+            margin-bottom: 18px;
+        }
+
+        .lock-input {
+            width: 100%;
+            padding: 13px 16px;
+            border-radius: 14px;
+            border: 2px solid #cbd5e1;
+            font-size: 15px;
+            outline: none;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .lock-input:focus {
+            border-color: #ec4899;
+        }
+
+        .lock-btn {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(90deg, #4f46e5, #9333ea, #ec4899);
+            color: #fff;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .lock-error {
+            color: #e11d48;
+            font-size: 13px;
+            font-weight: 700;
+            margin-top: 10px;
+            min-height: 18px;
+        }
+
+        @keyframes lockShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+
+        .shake {
+            animation: lockShake 0.25s ease;
+        }
+
         /* CRITICAL FIX: Decorative icons strictly fixed out of document flow */
         .bg-decor-layer {
             position: fixed !important;
@@ -983,6 +1068,18 @@
 </head>
 <body>
 
+    <!-- PASSWORD LOCK OVERLAY -->
+    <div id="lockScreen">
+        <div class="lock-card" id="lockCard">
+            <div style="font-size: 42px; margin-bottom: 8px;">🔒</div>
+            <h2>Private Page</h2>
+            <p>Enter the password to unlock this page.</p>
+            <input type="password" id="lockPassword" class="lock-input" placeholder="Enter password..." />
+            <button type="button" class="lock-btn" onclick="checkLockPassword()">Unlock</button>
+            <div id="lockError" class="lock-error"></div>
+        </div>
+    </div>
+
     <!-- Strictly Fixed Background Sparkles (Never pushes content down on mobile) -->
     <div class="bg-decor-layer" aria-hidden="true">
         <div class="decor-item" style="top: 6%; left: 7%;">⭐</div>
@@ -1275,132 +1372,39 @@
 
     </main>
 
-    <!-- Confetti & Audio Loop Script -->
+    <!-- Password Lock, Image Loader & Confetti Loop Script -->
     <script>
-        window.DUO_THEMES = {
-            cosmic: { from: '#4f46e5', via: '#9333ea', to: '#ec4899' },
-            sunset: { from: '#f97316', via: '#ec4899', to: '#e11d48' },
-            ocean:  { from: '#06b6d4', via: '#3b82f6', to: '#4f46e5' },
-            mint:   { from: '#10b981', via: '#14b8a6', to: '#0891b2' }
-        };
+        // Password Lock Logic
+        (function initLock() {
+            const PASS = "pratyushaB27@887";
+            const screen = document.getElementById("lockScreen");
+            const input = document.getElementById("lockPassword");
+            const error = document.getElementById("lockError");
+            const card = document.getElementById("lockCard");
 
-        window.audioCtx = null;
-        window.playTone = function(freq) {
-            try {
-                const AC = window.AudioContext || window.webkitAudioContext;
-                if (!AC) return;
-                if (!window.audioCtx) window.audioCtx = new AC();
-                const ctx = window.audioCtx;
-                const osc = ctx.createOscillator();
-                const gain = ctx.createGain();
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(freq || 520, ctx.currentTime);
-                osc.frequency.exponentialRampToValueAtTime((freq || 520) * 1.35, ctx.currentTime + 0.08);
-                gain.gain.setValueAtTime(0.06, ctx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.09);
-                osc.connect(gain);
-                gain.connect(ctx.destination);
-                osc.start();
-                osc.stop(ctx.currentTime + 0.09);
-            } catch (e) {}
-        };
-
-        window.setTheme = function(themeName) {
-            const t = window.DUO_THEMES[themeName] || window.DUO_THEMES.cosmic;
-            document.documentElement.style.setProperty('--bg-from', t.from);
-            document.documentElement.style.setProperty('--bg-via', t.via);
-            document.documentElement.style.setProperty('--bg-to', t.to);
-            window.playTone(580);
-        };
-
-        window.changeConnector = function(symbol) {
-            const ids = ['bannerSymbol', 'centerSymbol', 'duoCenterSymbol'];
-            ids.forEach(function(id) {
-                const el = document.getElementById(id);
-                if (el) el.textContent = symbol;
-            });
-            window.playTone(640);
-        };
-
-        window.particles = [];
-        window.launchConfetti = function() {
-            const colors = ['#ec4899', '#6366f1', '#facc15', '#38bdf8', '#a855f7', '#fb7185'];
-            const w = window.innerWidth || 360;
-            const h = window.innerHeight || 640;
-            for (let i = 0; i < 70; i++) {
-                window.particles.push({
-                    x: w / 2 + (Math.random() - 0.5) * 160,
-                    y: h / 2,
-                    vx: (Math.random() - 0.5) * 14,
-                    vy: (Math.random() - 1) * 14 - 3,
-                    size: Math.random() * 8 + 4,
-                    color: colors[Math.floor(Math.random() * colors.length)],
-                    rotation: Math.random() * 360,
-                    vr: (Math.random() - 0.5) * 10,
-                    alpha: 1
-                });
-            }
-        };
-
-        window.triggerCenterSparkle = function() {
-            window.launchConfetti();
-            [523, 659, 784, 1046].forEach(function(n, i) {
-                setTimeout(function() { window.playTone(n); }, i * 80);
-            });
-        };
-
-        window.meterBusy = false;
-        window.duoQuotes = [
-            "100% LEGENDARY DUO! Pratyush x Aarohi are unstoppable! 🏆✨",
-            "100% CERTIFIED VIBES! Best Combination Ever! 💖🌟",
-            "INFINITY / 100! Maximum Duo Energy Reached! ⚡👑"
-        ];
-        window.quoteIdx = 0;
-
-        window.runDuoMeter = function() {
-            if (window.meterBusy) return;
-            window.meterBusy = true;
-            const bar = document.getElementById('duoProgressBar');
-            const pct = document.getElementById('duoPercentageText');
-            const msg = document.getElementById('duoStatusMessage');
-            if (!bar || !pct || !msg) {
-                window.meterBusy = false;
+            if (sessionStorage.getItem("site_unlocked") === "true") {
+                screen.style.display = "none";
                 return;
             }
-            let val = 0;
-            bar.style.width = '0%';
-            pct.textContent = '0%';
-            msg.textContent = 'Calculating Pratyush x Aarohi synergy... 🔍';
 
-            const timer = setInterval(function() {
-                val += Math.floor(Math.random() * 11) + 5;
-                if (val >= 100) {
-                    val = 100;
-                    clearInterval(timer);
-                    bar.style.width = '100%';
-                    bar.textContent = '100% MAX!';
-                    pct.textContent = '100% AWESOME!';
-                    msg.textContent = window.duoQuotes[window.quoteIdx % window.duoQuotes.length];
-                    window.quoteIdx++;
-                    window.meterBusy = false;
-                    window.triggerCenterSparkle();
+            window.checkLockPassword = function() {
+                if (input.value === PASS) {
+                    sessionStorage.setItem("site_unlocked", "true");
+                    screen.style.display = "none";
                 } else {
-                    bar.style.width = val + '%';
-                    bar.textContent = val + '%';
-                    pct.textContent = val + '%';
-                    window.playTone(320 + val * 3);
+                    error.textContent = "Wrong password! Try again.";
+                    card.classList.remove("shake");
+                    void card.offsetWidth;
+                    card.classList.add("shake");
+                    input.value = "";
+                    input.focus();
                 }
-            }, 60);
-        };
+            };
 
-        window.cheerTotal = 0;
-        window.sendHighFive = function() {
-            window.cheerTotal++;
-            const badge = document.getElementById('cheerCountBadge');
-            if (badge) badge.textContent = window.cheerTotal;
-            window.playTone(720);
-            if (window.cheerTotal % 5 === 0) window.launchConfetti();
-        };
+            input.addEventListener("keydown", function(e) {
+                if (e.key === "Enter") window.checkLockPassword();
+            });
+        })();
 
         // Smart Silent Multi-Extension Image Loader (handles GitHub Pages case sensitivity for 1.jpg, 2.jpg, 3.jpg)
         (function initSilentImageFallbacks() {
