@@ -217,43 +217,24 @@
   </div>
 
   <script>
-    // Shared Cookie-based Password Lock Logic
+    // Permanent Password Lock Logic (Never Expires)
     (function initLock() {
       const PASS = "pratyushaB27@887";
-      const COOKIE_NAME = "site_unlocked";
-      const DAYS_TO_KEEP = 30;
+      const STORAGE_KEY = "site_unlocked_forever";
 
       const screen = document.getElementById("lockScreen");
       const input = document.getElementById("lockPassword");
       const error = document.getElementById("lockError");
       const card = document.getElementById("lockCard");
 
-      function setCookie(name, value, days) {
-        const date = new Date();
-        date.setTime(date.getTime() + days * 24 * 60 * 60 * 1000);
-        document.cookie = name + "=" + encodeURIComponent(value) + "; expires=" + date.toUTCString() + "; path=/; SameSite=Lax";
-      }
-
-      function getCookie(name) {
-        const prefix = name + "=";
-        const parts = document.cookie.split(";");
-        for (let i = 0; i < parts.length; i++) {
-          const c = parts[i].trim();
-          if (c.indexOf(prefix) === 0) {
-            return decodeURIComponent(c.substring(prefix.length));
-          }
-        }
-        return null;
-      }
-
-      if (getCookie(COOKIE_NAME) === "true") {
+      if (localStorage.getItem(STORAGE_KEY) === "true") {
         screen.style.display = "none";
         return;
       }
 
       window.checkLockPassword = function() {
         if (input.value === PASS) {
-          setCookie(COOKIE_NAME, "true", DAYS_TO_KEEP);
+          localStorage.setItem(STORAGE_KEY, "true");
           screen.style.display = "none";
         } else {
           error.textContent = "Wrong password! Try again.";
