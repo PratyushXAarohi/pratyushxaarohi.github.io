@@ -73,91 +73,6 @@
             75% { transform: scale(1.2); }
         }
 
-        /* PASSWORD LOCK OVERLAY */
-        #lockScreen {
-            position: fixed;
-            inset: 0;
-            z-index: 99999;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            background: linear-gradient(135deg, #4f46e5, #9333ea, #ec4899);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-        }
-
-        .lock-card {
-            background: rgba(255, 255, 255, 0.95);
-            border: 2px solid rgba(255, 255, 255, 0.85);
-            border-radius: 26px;
-            padding: 32px 24px;
-            max-width: 380px;
-            width: 100%;
-            text-align: center;
-            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.35);
-        }
-
-        .lock-card h2 {
-            font-size: 24px;
-            font-weight: 900;
-            color: #1e1b4b;
-            margin-bottom: 8px;
-        }
-
-        .lock-card p {
-            font-size: 13px;
-            color: #475569;
-            margin-bottom: 18px;
-        }
-
-        .lock-input {
-            width: 100%;
-            padding: 13px 16px;
-            border-radius: 14px;
-            border: 2px solid #cbd5e1;
-            font-size: 15px;
-            outline: none;
-            margin-bottom: 12px;
-            text-align: center;
-            color: #1e1b4b;
-        }
-
-        .lock-input:focus {
-            border-color: #ec4899;
-        }
-
-        .lock-btn {
-            width: 100%;
-            padding: 13px;
-            border: none;
-            border-radius: 14px;
-            background: linear-gradient(90deg, #4f46e5, #9333ea, #ec4899);
-            color: #fff;
-            font-size: 15px;
-            font-weight: 800;
-            cursor: pointer;
-        }
-
-        .lock-error {
-            color: #e11d48;
-            font-size: 13px;
-            font-weight: 700;
-            margin-top: 10px;
-            min-height: 18px;
-        }
-
-        @keyframes lockShake {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-8px); }
-            75% { transform: translateX(8px); }
-        }
-
-        .shake {
-            animation: lockShake 0.25s ease;
-        }
-
-        /* Background Sparkles & Confetti */
         .bg-decor-layer {
             position: fixed !important;
             top: 0 !important;
@@ -188,7 +103,6 @@
             z-index: 90 !important;
         }
 
-        /* Main Layout */
         .page-wrapper {
             position: relative;
             z-index: 10;
@@ -216,7 +130,6 @@
             box-shadow: 0 16px 36px rgba(15, 23, 42, 0.22);
         }
 
-        /* Top Bar */
         .top-bar {
             padding: 12px 18px;
             display: flex;
@@ -268,7 +181,6 @@
             transform: scale(0.94);
         }
 
-        /* Proposal Main Card */
         .proposal-card {
             padding: 28px 20px;
             text-align: center;
@@ -433,7 +345,6 @@
             transform: translateY(-1px);
         }
 
-        /* Footer Signature */
         .footer-wrap {
             text-align: center;
             padding: 4px 0 16px 0;
@@ -542,19 +453,6 @@
 </head>
 <body>
 
-    <!-- PASSWORD LOCK OVERLAY -->
-    <div id="lockScreen">
-        <div class="lock-card" id="lockCard">
-            <div style="font-size: 42px; margin-bottom: 8px;">🔒</div>
-            <h2>Private Page</h2>
-            <p>Enter the password to unlock this page.</p>
-            <input type="password" id="lockPassword" class="lock-input" placeholder="Enter password..." />
-            <button type="button" class="lock-btn" onclick="checkLockPassword()">Unlock</button>
-            <div id="lockError" class="lock-error"></div>
-        </div>
-    </div>
-
-    <!-- Background Sparkles -->
     <div class="bg-decor-layer" aria-hidden="true">
         <div class="decor-item" style="top: 6%; left: 7%;">⭐</div>
         <div class="decor-item" style="top: 15%; right: 8%; animation-delay: 1.2s;">💖</div>
@@ -562,12 +460,10 @@
         <div class="decor-item" style="bottom: 18%; right: 10%; animation-delay: 1.8s;">✨</div>
     </div>
 
-    <!-- Confetti Canvas -->
     <canvas id="confettiCanvas"></canvas>
 
     <main class="page-wrapper">
 
-        <!-- TOP BAR -->
         <nav class="glass-card top-bar">
             <a href="index.html" class="brand-pill">
                 <span class="live-dot"></span>
@@ -581,7 +477,6 @@
             </div>
         </nav>
 
-        <!-- MAIN PROPOSAL CARD -->
         <section class="glass-card proposal-card">
             <div class="proposal-pill">
                 <span>💌 Official Special Moment • Pratyush x Aarohi</span>
@@ -612,7 +507,6 @@
             <a href="index.html" class="back-btn">← Back to Duo Page</a>
         </section>
 
-        <!-- FOOTER SIGNATURE -->
         <footer class="footer-wrap">
             <div class="signature-pill">
                 <span>Made with <span class="beating-heart">❤️</span> by <strong style="background:linear-gradient(90deg,#4f46e5,#ec4899); -webkit-background-clip:text; background-clip:text; color:transparent;">Pratyush</strong></span>
@@ -625,40 +519,6 @@
     </main>
 
     <script>
-        // Permanent Password Lock Logic (Never Expires)
-        (function initLock() {
-            const PASS = "pratyushaB27@887";
-            const STORAGE_KEY = "site_unlocked_forever";
-
-            const screen = document.getElementById("lockScreen");
-            const input = document.getElementById("lockPassword");
-            const error = document.getElementById("lockError");
-            const card = document.getElementById("lockCard");
-
-            if (localStorage.getItem(STORAGE_KEY) === "true") {
-                screen.style.display = "none";
-                return;
-            }
-
-            window.checkLockPassword = function() {
-                if (input.value === PASS) {
-                    localStorage.setItem(STORAGE_KEY, "true");
-                    screen.style.display = "none";
-                } else {
-                    error.textContent = "Wrong password! Try again.";
-                    card.classList.remove("shake");
-                    void card.offsetWidth;
-                    card.classList.add("shake");
-                    input.value = "";
-                    input.focus();
-                }
-            };
-
-            input.addEventListener("keydown", function(e) {
-                if (e.key === "Enter") window.checkLockPassword();
-            });
-        })();
-
         // Smart Silent Multi-Extension Image Loader for 4.jpg
         (function initProposalImageFallback() {
             const img = document.getElementById('proposalImg');
